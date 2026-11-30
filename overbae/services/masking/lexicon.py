@@ -35,6 +35,13 @@ SURROGATE = {
 }
 
 
+_HEALTH = ("CONDITION", "MEDICATION", "TEST")
+# Bengali writes case endings onto the noun (অম্বলের, জ্বরে). The ending is looked past, not
+# matched, so it stays readable.
+_ENDINGS = unicodedata.normalize("NFKC", "য়ের|ের|এর|র|তে|ে|য়|টার|টা|টি")
+_ENDING = f"(?=(?:{_ENDINGS})?{NOT_WORD_AFTER})"
+
+
 def normalise(text: str) -> str:
     return unicodedata.normalize("NFKC", text)
 
@@ -78,9 +85,15 @@ def terms() -> dict[str, str]:
 
 @cache
 def matcher() -> re.Pattern:
-    ordered = sorted(terms(), key=len, reverse=True)
-    body = "|".join(re.escape(term) for term in ordered)
-    return re.compile(f"{NOT_WORD_BEFORE}(?:{body}){NOT_WORD_AFTER}", re.IGNORECASE)
+    body = "|".join(
+        re.escape(term) + (_ENDING if _inflects(term, kind) else NOT_WORD_AFTER)
+        for term, kind in sorted(terms().items(), key=lambda item: len(item[0]), reverse=True)
+    )
+    return re.compile(f"{NOT_WORD_BEFORE}(?:{body})", re.IGNORECASE)
+
+
+def _inflects(term: str, kind: str) -> bool:
+    return kind in _HEALTH and len(term) >= 3 and "\u0980" <= term[-1] <= "\u09ff"
 
 
 def detect(text: str) -> list[Hit]:

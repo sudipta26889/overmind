@@ -316,6 +316,14 @@ def failing(report: dict) -> list[str]:
     return names
 
 
+def without_values(report: dict) -> dict:
+    """The report with every planted value taken out of the leak lists."""
+    return {
+        **report,
+        **{key: [row[:3] for row in report[key]] for key in ("leaks", "tool_argument_leaks")},
+    }
+
+
 def format_text(report: dict) -> str:
     def pct(value):
         return "  n/a" if value is None else f"{value:5.1%}"
@@ -375,5 +383,6 @@ def format_text(report: dict) -> str:
             f"  {'ok  ' if k['value'] >= k['bar'] else 'LOW '} kappa              {k['value']:.2f} over {k['pairs']} fixtures (bar {k['bar']:.1f}; GuardianAI decides)"
         )
     lines += ["", f"leaks {len(report['leaks'])}"]
-    lines += [f"  leak {i} {t} {lang} {value!r}" for i, t, lang, value in report["leaks"]]
+    for ident, kind, lang, *value in report["leaks"]:
+        lines.append(" ".join([f"  leak {ident} {kind} {lang}", *(repr(v) for v in value)]))
     return "\n".join(lines)

@@ -2,7 +2,7 @@
 ডায়াবেটিস	CONDITION	dayabetis
 উচ্চ রক্তচাপ	CONDITION	uccho roktochap|high pressure|hai pressure
 নিম্ন রক্তচাপ	CONDITION	low pressure|nimno roktochap
-হাঁপানি	CONDITION	hapani
+হাঁপানি	CONDITION	hapani|haanpani|hanpani
 অ্যাজমা	CONDITION
 যক্ষ্মা	CONDITION	jokkha|joxma
 নিউমোনিয়া	CONDITION
@@ -13,9 +13,9 @@
 ডায়ালিসিস	CONDITION
 কিডনির পাথর	CONDITION	kidneyr pathor
 কিডনি ফেলিওর	CONDITION	kidney failure
-জন্ডিস	CONDITION	jondis
+জন্ডিস	CONDITION	jondis|jondish|jandis
 হেপাটাইটিস	CONDITION
-থাইরয়েড	CONDITION
+থাইরয়েড	CONDITION	thyroid|thairoid
 পিসিওএস	CONDITION
 গর্ভাবস্থা	CONDITION	gorbhoboshtha
 অন্তঃসত্ত্বা	CONDITION	ontoshotta
@@ -30,40 +30,40 @@
 স্ট্রোক	CONDITION
 হার্ট অ্যাটাক	CONDITION	heart attack|hart attack
 হৃদরোগ	CONDITION	hridrog
-কোলেস্টেরল	CONDITION
-ডেঙ্গু	CONDITION	dengu
-ম্যালেরিয়া	CONDITION
-টাইফয়েড	CONDITION
-কোভিড	CONDITION
+কোলেস্টেরল	CONDITION	cholesterol|kolesterol
+ডেঙ্গু	CONDITION	dengu|dengue
+ম্যালেরিয়া	CONDITION	maleria
+টাইফয়েড	CONDITION	typhoid|taifoyed
+কোভিড	CONDITION	covid
 এইচআইভি	CONDITION
 এইডস	CONDITION
 বিষণ্ণতা	CONDITION	bishannota
 ডিপ্রেশন	CONDITION
 উদ্বেগ	CONDITION	udbeg
 অনিদ্রা	CONDITION	onidra|ghum na hawa
-অ্যালার্জি	CONDITION
+অ্যালার্জি	CONDITION	allergy
 চুলকানি	CONDITION	chulkani
-একজিমা	CONDITION
-সোরিয়াসিস	CONDITION
+একজিমা	CONDITION	eczema
+সোরিয়াসিস	CONDITION	psoriasis
 স্থূলতা	CONDITION	sthulota
 গ্যাস্ট্রিক	CONDITION	gastric
-আলসার	CONDITION
+আলসার	CONDITION	ulcer
 অর্শ	CONDITION	orsho
-হার্নিয়া	CONDITION
-সাইনাস	CONDITION
+হার্নিয়া	CONDITION	hernia
+সাইনাস	CONDITION	sinus
 জ্বর	CONDITION	jor|jwor
 কাশি	CONDITION	kashi
 বমি	CONDITION	bomi
-ডায়রিয়া	CONDITION
-পাতলা পায়খানা	CONDITION	patla paikhana
+ডায়রিয়া	CONDITION	dayriya
+পাতলা পায়খানা	CONDITION	patla paikhana|patla paykhana
 ছানি	CONDITION	chhani
 গ্লুকোমা	CONDITION
 মাথাব্যথা	CONDITION	mathabyatha|matha betha
 পেটব্যথা	CONDITION	petbyatha|pet betha
-বুকে ব্যথা	CONDITION	buke byatha
-মেটফর্মিন	MEDICATION
-ইনসুলিন	MEDICATION
-প্যারাসিটামল	MEDICATION
+বুকে ব্যথা	CONDITION	buke byatha|buke betha
+মেটফর্মিন	MEDICATION	metformin
+ইনসুলিন	MEDICATION	insulin
+প্যারাসিটামল	MEDICATION	paracetamol
 নাপা	MEDICATION	napa
 অ্যামোক্সিসিলিন	MEDICATION
 অ্যাজিথ্রোমাইসিন	MEDICATION
@@ -76,10 +76,10 @@
 ডাইক্লোফেনাক	MEDICATION
 আইবুপ্রোফেন	MEDICATION
 ক্যালসিয়াম	MEDICATION
-ভিটামিন ডি	MEDICATION
+ভিটামিন ডি	MEDICATION	vitamin d
 আয়রন ট্যাবলেট	MEDICATION	iron tablet
 স্টেরয়েড	MEDICATION
-অ্যান্টিবায়োটিক	MEDICATION
+অ্যান্টিবায়োটিক	MEDICATION	antibiotic
 ঘুমের ওষুধ	MEDICATION	ghumer oshudh
 ব্যথার ওষুধ	MEDICATION	byathar oshudh
 অ্যাটোরভাস্টাটিন	MEDICATION
@@ -87,26 +87,26 @@
 লিভোথাইরক্সিন	MEDICATION
 রক্ত পরীক্ষা	TEST	rokto porikkha|blood test
 সুগার টেস্ট	TEST	sugar test
-এইচবিএ১সি	TEST
+এইচবিএ১সি	TEST	hba1c
 থাইরয়েড টেস্ট	TEST
-লিপিড প্রোফাইল	TEST
-সিবিসি	TEST
+লিপিড প্রোফাইল	TEST	lipid profile
+সিবিসি	TEST	cbc
 ইসিজি	TEST
-ইকো	TEST
+ইকো	TEST	echocardiogram
 এমআরআই	TEST
-সিটি স্ক্যান	TEST
-এক্স-রে	TEST	x ray
+সিটি স্ক্যান	TEST	ct scan
+এক্স-রে	TEST	x ray|x-ray|xray
 আল্ট্রাসাউন্ড	TEST
 আল্ট্রাসনোগ্রাফি	TEST	usg|ultrasonogram
-বায়োপসি	TEST
+বায়োপসি	TEST	biopsy
 এন্ডোস্কপি	TEST
 ম্যামোগ্রাফি	TEST
-প্রস্রাব পরীক্ষা	TEST	prosrab porikkha
+প্রস্রাব পরীক্ষা	TEST	prosrab porikkha|urine test
 অ্যাঞ্জিওগ্রাফি	TEST
 আরটি-পিসিআর	TEST
 কোভিড টেস্ট	TEST
-ভিটামিন বি১২	TEST
-ক্রিয়েটিনিন	TEST
+ভিটামিন বি১২	TEST	vitamin b12
+ক্রিয়েটিনিন	TEST	creatinine
 প্রেগন্যান্সি টেস্ট	TEST	pregnancy test
 এইচডিএফসি ব্যাংক	FINANCE_ORG
 আইসিআইসিআই ব্যাংক	FINANCE_ORG
@@ -190,16 +190,16 @@
 সোনোগ্রাফি	TEST
 ইকো	TEST
 অ্যাঞ্জিওগ্রাফি	TEST
-এন্ডোস্কোপি	TEST
+এন্ডোস্কোপি	TEST	endoscopy
 বায়োপসি	TEST
 লিপিড প্রোফাইল	TEST
 থাইরয়েড প্রোফাইল	TEST
-টিএসএইচ	TEST
+টিএসএইচ	TEST	tsh
 সিবিসি	TEST
 রক্ত পরীক্ষা	TEST	rakto porikkha
 প্রস্রাব পরীক্ষা	TEST
 ক্রিয়েটিনিন	TEST
-ইউরিক অ্যাসিড	TEST
+ইউরিক অ্যাসিড	TEST	uric acid
 বিলিরুবিন	TEST
 হিমোগ্লোবিন	TEST
 এইচবিএ১সি	TEST
@@ -208,19 +208,19 @@
 ভিটামিন বি১২	TEST
 ডেঙ্গু টেস্ট	TEST
 আরটি-পিসিআর	TEST
-এলএফটি	TEST
-কেএফটি	TEST
+এলএফটি	TEST	lft
+কেএফটি	TEST	kft
 ফাইব্রোমায়ালজিয়া	CONDITION
-ভার্টিগো	CONDITION
-মাথা ঘোরা	CONDITION	matha ghora
+ভার্টিগো	CONDITION	vertigo
+মাথা ঘোরা	CONDITION	matha ghora|mathaa ghora|mathaghora
 গাউট	CONDITION
-সায়াটিকা	CONDITION
+সায়াটিকা	CONDITION	sciatica
 স্পন্ডিলাইটিস	CONDITION
 লুপাস	CONDITION
-অম্বল	CONDITION	ombol
+অম্বল	CONDITION	ombol|ambol
 অ্যাসিডিটি	CONDITION	acidity
-কোষ্ঠকাঠিন্য	CONDITION
-পিত্তথলির পাথর	CONDITION
+কোষ্ঠকাঠিন্য	CONDITION	koshthokathinno|koshtho kathinyo
+পিত্তথলির পাথর	CONDITION	pittothlir pathor|gall stone
 প্রোস্টেট	CONDITION
 মেনোপজ	CONDITION
 ফাইব্রয়েড	CONDITION
@@ -232,21 +232,21 @@
 বাইপাস সার্জারি	CONDITION
 অ্যাঞ্জিওপ্লাস্টি	CONDITION
 পেসমেকার	CONDITION
-বুক ধড়ফড়	CONDITION
+বুক ধড়ফড়	CONDITION	buk dhorfor
 ভেরিকোজ ভেইন	CONDITION
 টনসিলাইটিস	CONDITION
 কানের সংক্রমণ	CONDITION
-চোখ ওঠা	CONDITION
-জলবসন্ত	CONDITION
-হাম	CONDITION
+চোখ ওঠা	CONDITION	chokh otha
+জলবসন্ত	CONDITION	jolbosonto
+হাম	CONDITION	haam
 মাম্পস	CONDITION
 কলেরা	CONDITION
-চিকুনগুনিয়া	CONDITION
+চিকুনগুনিয়া	CONDITION	chikungunya
 সোয়াইন ফ্লু	CONDITION
 ইনফ্লুয়েঞ্জা	CONDITION
-গলা ব্যথা	CONDITION
-শ্বেতী	CONDITION
-দাদ	CONDITION
+গলা ব্যথা	CONDITION	gola byatha|gola betha
+শ্বেতী	CONDITION	sheti|shweti
+দাদ	CONDITION	daad
 প্যানিক অ্যাটাক	CONDITION
 মদের নেশা	CONDITION
 টেমসুলোসিন	MEDICATION	tamsulosin
@@ -262,7 +262,7 @@
 ওয়ারফারিন	MEDICATION
 ফুরোসেমাইড	MEDICATION
 লেভোথাইরক্সিন	MEDICATION
-থাইরোনর্ম	MEDICATION
+থাইরোনর্ম	MEDICATION	thyronorm
 সেটিরিজিন	MEDICATION
 লেভোসেটিরিজিন	MEDICATION
 মন্টেলুকাস্ট	MEDICATION
@@ -271,14 +271,14 @@
 অনডানসেট্রন	MEDICATION
 সিপ্রোফ্লক্সাসিন	MEDICATION
 সেফিক্সিম	MEDICATION
-অগমেন্টিন	MEDICATION
+অগমেন্টিন	MEDICATION	augmentin
 মেট্রোনিডাজল	MEDICATION
 ফ্লুকোনাজল	MEDICATION
 আইভারমেকটিন	MEDICATION
 ডাইক্লোফেনাক	MEDICATION
 আইবুপ্রোফেন	MEDICATION
 কম্বিফ্লাম	MEDICATION
-মেফটাল	MEDICATION
+মেফটাল	MEDICATION	meftal
 ট্রামাডল	MEDICATION
 গ্যাবাপেন্টিন	MEDICATION
 প্রিগাবালিন	MEDICATION
@@ -291,13 +291,13 @@
 ডেক্সামেথাসোন	MEDICATION
 ফোলিক অ্যাসিড	MEDICATION
 আয়রন ট্যাবলেট	MEDICATION
-ক্যালসিয়াম ট্যাবলেট	MEDICATION
+ক্যালসিয়াম ট্যাবলেট	MEDICATION	calcium tablet
 মাল্টিভিটামিন	MEDICATION
-শেলক্যাল	MEDICATION
-জিঙ্কোভিট	MEDICATION
+শেলক্যাল	MEDICATION	shelcal
+জিঙ্কোভিট	MEDICATION	zincovit
 নিউরোবিয়ন	MEDICATION
-জেলুসিল	MEDICATION
-ডাইজিন	MEDICATION
+জেলুসিল	MEDICATION	gelusil
+ডাইজিন	MEDICATION	digene
 সিনারেস্ট	MEDICATION
 বেনাড্রিল	MEDICATION
 মা	RELATION	ma|maa
@@ -393,3 +393,265 @@
 ভাশুর	RELATION
 আম্মু	RELATION
 আব্বু	RELATION
+# Everyday symptoms, Indian brands and lab tests.
+মাথা ব্যথা	CONDITION	matha byatha
+মাথা যন্ত্রণা	CONDITION	matha jontrona
+বমি বমি ভাব	CONDITION	bomi bomi bhab|bomi bhab
+পেট খারাপ	CONDITION	pet kharap
+পেট ব্যথা	CONDITION	pet byatha
+পেট ফাঁপা	CONDITION	pet fapa|pet phapa
+গ্যাস	CONDITION	gas
+বুক জ্বালা	CONDITION	buk jala
+বদহজম	CONDITION	bodhojom|bodh hojom
+আমাশয়	CONDITION	amashoy|amasha
+সুগার	CONDITION	sugar
+প্রেশার	CONDITION	pressure|presar
+শ্বাসকষ্ট	CONDITION	shwaskosto|shashkosto|saans koshto
+সর্দি	CONDITION	sordi|shordi
+শুকনো কাশি	CONDITION	shukno kashi
+নাক বন্ধ	CONDITION	nak bondho
+কাঁপুনি	CONDITION	kapuni|kaapuni
+দুর্বলতা	CONDITION	durbolota
+ক্লান্তি	CONDITION	klanti
+ঘুম না হওয়া	CONDITION	ghum na howa
+দুশ্চিন্তা	CONDITION	dushchinta
+অবসাদ	CONDITION	obosad
+কোমর ব্যথা	CONDITION	komor byatha|komor betha
+পিঠে ব্যথা	CONDITION	pithe byatha
+হাঁটু ব্যথা	CONDITION	hantu byatha|hatu betha
+গাঁটে ব্যথা	CONDITION	gaante byatha|gate betha
+বাতের ব্যথা	CONDITION	bater byatha|bater betha
+ঘাড়ে ব্যথা	CONDITION	ghare byatha
+দাঁতে ব্যথা	CONDITION	daante byatha|dat betha
+কানে ব্যথা	CONDITION	kane byatha
+চোখে ঝাপসা	CONDITION	chokhe jhapsa
+ফুসকুড়ি	CONDITION	fuskuri
+ফোড়া	CONDITION	fora|phora
+হাত পা ফোলা	CONDITION	hat pa fola
+পা ফোলা	CONDITION	pa fola
+ঝিনঝিন	CONDITION	jhinjhin
+অবশ ভাব	CONDITION	obosh bhab
+অজ্ঞান	CONDITION	ogyan|oggan
+খিঁচুনি	CONDITION	khichuni
+পক্ষাঘাত	CONDITION	pokkhaghat
+হার্টের সমস্যা	CONDITION	harter somossa
+কিডনির সমস্যা	CONDITION	kidneyr somossa
+লিভারের সমস্যা	CONDITION	liverer somossa
+ফ্যাটি লিভার	CONDITION	fatty liver
+পাইলস	CONDITION	piles
+ফিশার	CONDITION	fissure
+অ্যাপেন্ডিক্স	CONDITION	appendix
+কৃমি	CONDITION	krimi
+ইনফেকশন	CONDITION	infection
+প্রস্রাবে জ্বালা	CONDITION	prosrabe jala
+ঘন ঘন প্রস্রাব	CONDITION	ghono ghono prosrab
+মাসিকের ব্যথা	CONDITION	masiker byatha
+অনিয়মিত মাসিক	CONDITION	oniyomito masik
+সাদা স্রাব	CONDITION	sada srab
+রক্তাল্পতা	CONDITION	roktalpota
+ওজন কমে যাওয়া	CONDITION	ojon kome jaowa
+খিদে না পাওয়া	CONDITION	khide na paowa
+মুখে ঘা	CONDITION	mukhe gha
+নাক দিয়ে রক্ত	CONDITION	nak diye rokto
+রক্তপাত	CONDITION	roktopat
+হাড় ভাঙা	CONDITION	haar bhanga
+মচকে যাওয়া	CONDITION	mochke jaowa
+পোড়া ঘা	CONDITION	pora gha
+স্মৃতিভ্রংশ	CONDITION	smritibhrongsho
+অটিজম	CONDITION	autism
+টনসিল	CONDITION	tonsil
+স্পন্ডিলোসিস	CONDITION	spondylosis
+ডোলো	MEDICATION	dolo
+ক্রোসিন	MEDICATION	crocin
+ক্যালপল	MEDICATION	calpol
+প্যান-ডি	MEDICATION	pan-d|pan d
+টেলমা	MEDICATION	telma
+গ্লাইকোমেট	MEDICATION	glycomet
+ইকোস্প্রিন	MEDICATION	ecosprin
+বিকোসুলস	MEDICATION	becosules
+র‍্যানট্যাক	MEDICATION	rantac
+ওমেজ	MEDICATION	omez
+মন্টেয়ার	MEDICATION	montair
+অ্যালেগ্রা	MEDICATION	allegra
+অ্যাজিথ্রাল	MEDICATION	azithral
+কম্বিফ্ল্যাম	MEDICATION	combiflam
+ভোলিনি	MEDICATION	volini
+ইনো	MEDICATION	eno
+ওআরএস	MEDICATION	ors
+ইনহেলার	MEDICATION	inhaler
+নেবুলাইজার	MEDICATION	nebulizer
+অ্যান্টাসিড	MEDICATION
+পেইনকিলার	MEDICATION	painkiller
+প্রেশারের ওষুধ	MEDICATION	pressurer oshudh
+সুগারের ওষুধ	MEDICATION	sugarer oshudh
+কাশির সিরাপ	MEDICATION	kashir syrup
+স্যালাইন	MEDICATION	saline
+ইঞ্জেকশন	MEDICATION	injection
+ভিটামিন ট্যাবলেট	MEDICATION	vitamin tablet
+সিটিরিজিন	MEDICATION	cetirizine
+সুগার ফাস্টিং	TEST	sugar fasting
+সুগার পিপি	TEST	sugar pp
+ইএসআর	TEST	esr
+সিআরপি	TEST	crp
+ইউএসজি	TEST
+আল্ট্রাসোনোগ্রাফি	TEST	ultrasound
+পায়খানা পরীক্ষা	TEST	paykhana porikkha|stool test
+কোলনোস্কোপি	TEST	colonoscopy
+অ্যাঞ্জিওগ্রাম	TEST	angiogram
+ম্যামোগ্রাম	TEST	mammogram
+চোখ পরীক্ষা	TEST	chokh porikkha
+উচ্চ কোলেস্টেরল	CONDITION	high cholesterol
+হাই সুগার	CONDITION	high sugar
+লো সুগার	CONDITION	low sugar
+ডায়াবেটিক	CONDITION	diabetic
+হাইপোথাইরয়েড	CONDITION	hypothyroid
+গলগণ্ড	CONDITION	golgondo
+অপুষ্টি	CONDITION	opushti
+পানিশূন্যতা	CONDITION	panishunnota
+হিট স্ট্রোক	CONDITION	heat stroke
+মুখে দুর্গন্ধ	CONDITION	mukhe durgondho
+মাড়ি ফোলা	CONDITION	mari fola
+দাঁতের ক্ষয়	CONDITION	daanter khoy
+হেঁচকি	CONDITION	hechki
+ঢেকুর	CONDITION	dhekur
+অরুচি	CONDITION	oruchi
+পেট কামড়ানো	CONDITION	pet kamrano
+রক্ত আমাশয়	CONDITION	rokto amashoy
+পায়খানায় রক্ত	CONDITION	paykhanay rokto
+প্রস্রাবে রক্ত	CONDITION	prosrabe rokto
+প্রস্রাব আটকে যাওয়া	CONDITION	prosrab atke jaowa
+বিছানায় প্রস্রাব	CONDITION	bichanay prosrab
+শ্বেতপ্রদর	CONDITION	shwetprodor
+অতিরিক্ত রক্তস্রাব	CONDITION	otirikto roktosrab
+সিস্ট	CONDITION	cyst
+এন্ডোমেট্রিওসিস	CONDITION	endometriosis
+মর্নিং সিকনেস	CONDITION	morning sickness
+সিজার অপারেশন	CONDITION	cesarean
+প্রসব বেদনা	CONDITION	prosob bedona
+স্তনে গাঁট	CONDITION	stone gaant
+গাঁট ফোলা	CONDITION	gaant fola
+ব্রণ	CONDITION	bron
+খুশকি	CONDITION	khushki
+চুল পড়া	CONDITION	chul pora
+ঘামাচি	CONDITION	ghamachi
+আমবাত	CONDITION	ambat
+হাজা	CONDITION	haja
+খোসপাঁচড়া	CONDITION	khospanchra
+কুষ্ঠ	CONDITION	kushtho
+গোদ	CONDITION	filaria
+জলাতঙ্ক	CONDITION	jolatonko
+ধনুষ্টঙ্কার	CONDITION	dhonushtonkar
+হুপিং কাশি	CONDITION	whooping cough
+ব্রঙ্কাইটিস	CONDITION	bronchitis
+ফুসফুসে জল	CONDITION	fusfuse jol
+বুকে কফ	CONDITION	buke kof
+নাক দিয়ে জল পড়া	CONDITION	nak diye jol
+হাঁচি	CONDITION	hanchi
+কানে কম শোনা	CONDITION	kane kom shona
+কানে পুঁজ	CONDITION	kane puj
+চোখ লাল	CONDITION	chokh lal
+চোখ দিয়ে জল পড়া	CONDITION	chokh diye jol
+চশমার পাওয়ার	CONDITION	choshmar power
+বিষণ্নতা	CONDITION	bishonnota
+সিজোফ্রেনিয়া	CONDITION	schizophrenia
+বাইপোলার	CONDITION	bipolar
+আত্মহত্যার চিন্তা	CONDITION	attohotyar chinta
+অ্যালঝাইমার	CONDITION	alzheimer
+পারকিনসন	CONDITION	parkinson
+হাত কাঁপা	CONDITION	haat kapa
+ঘাড় শক্ত	CONDITION	ghar shokto
+পায়ে খিঁচ ধরা	CONDITION	paye khich
+গোড়ালি ব্যথা	CONDITION	gorali byatha
+কাঁধে ব্যথা	CONDITION	kandhe byatha
+গা ব্যথা	CONDITION	ga byatha
+হাড়ের ক্ষয়	CONDITION	harer khoy
+অস্টিওপোরোসিস	CONDITION	osteoporosis
+স্লিপ ডিস্ক	CONDITION	slip disc
+ইউরিক অ্যাসিড বেড়ে যাওয়া	CONDITION	gout
+হার্ট ব্লক	CONDITION	heart block
+হার্ট ফেলিওর	CONDITION	heart failure
+বুক ভার	CONDITION	buk bhar
+রক্ত জমাট	CONDITION	rokto jomat
+সেরিব্রাল অ্যাটাক	CONDITION	cerebral attack
+সিরোসিস	CONDITION	cirrhosis
+প্যানক্রিয়াটাইটিস	CONDITION	pancreatitis
+কোলাইটিস	CONDITION	colitis
+গ্যাস্ট্রাইটিস	CONDITION	gastritis
+আইবিএস	CONDITION	ibs
+ফুড পয়জনিং	CONDITION	food poisoning
+সেপসিস	CONDITION	sepsis
+অপারেশন হয়েছে	CONDITION	operation hoyeche
+আইসিইউ	CONDITION	icu
+অ্যাসিলক	MEDICATION	aciloc
+প্যান্টোসিড	MEDICATION	pantocid
+রাজো	MEDICATION	razo
+ডমস্টাল	MEDICATION	domstal
+এমসেট	MEDICATION	emeset
+নরফ্লক্স	MEDICATION	norflox
+মেট্রোজিল	MEDICATION	metrogyl
+ট্যাক্সিম	MEDICATION	taxim
+সিপ্লক্স	MEDICATION	ciplox
+মক্স	MEDICATION	mox
+অ্যাসকোরিল	MEDICATION	ascoril
+গ্রিলিংটাস	MEDICATION	grilinctus
+চেস্টন কোল্ড	MEDICATION	cheston cold
+অট্রিভিন	MEDICATION	otrivin
+অ্যাসথালিন	MEDICATION	asthalin
+ফোরাকর্ট	MEDICATION	foracort
+ডেরিফাইলিন	MEDICATION	deriphyllin
+জেরোডল	MEDICATION	zerodol
+ফ্লেক্সন	MEDICATION	flexon
+ভোভেরান	MEDICATION	voveran
+ডিসপ্রিন	MEDICATION	disprin
+স্যারিডন	MEDICATION	saridon
+আলট্রাসেট	MEDICATION	ultracet
+অ্যামলং	MEDICATION	amlong
+স্ট্যামলো	MEDICATION	stamlo
+লোসার	MEDICATION	losar
+কনকর	MEDICATION	concor
+অ্যাটরভা	MEDICATION	atorva
+রোজুভাস	MEDICATION	rosuvas
+ক্লোপিলেট	MEDICATION	clopilet
+সরবিট্রেট	MEDICATION	sorbitrate
+গ্লাইমস্টার	MEDICATION	glimestar
+জানুভিয়া	MEDICATION	januvia
+গ্যালভাস	MEDICATION	galvus
+ল্যান্টাস	MEDICATION	lantus
+এলট্রক্সিন	MEDICATION	eltroxin
+লিমসি	MEDICATION	limcee
+ইভিয়ন	MEDICATION	evion
+অটরিন	MEDICATION	autrin
+ডেক্সোরেঞ্জ	MEDICATION	dexorange
+লিভ ৫২	MEDICATION	liv 52
+ডুফাল্যাক	MEDICATION	duphalac
+ক্রেমাফিন	MEDICATION	cremaffin
+ইসবগুল	MEDICATION	isabgol
+অ্যাভিল	MEDICATION	avil
+অ্যাটারাক্স	MEDICATION	atarax
+অ্যালপ্রাক্স	MEDICATION	alprax
+রেস্টিল	MEDICATION	restyl
+নেক্সিটো	MEDICATION	nexito
+বেটনোভেট	MEDICATION	betnovate
+ক্যান্ডিড	MEDICATION	candid cream
+সোফ্রামাইসিন	MEDICATION	soframycin
+বোরোলিন	MEDICATION	boroline
+আই ড্রপ	MEDICATION	eye drop
+গর্ভনিরোধক বড়ি	MEDICATION	contraceptive
+টিকা	MEDICATION	tika
+লিভার ফাংশন টেস্ট	TEST	liver function test
+কিডনি ফাংশন টেস্ট	TEST	kidney function test
+হিমোগ্লোবিন টেস্ট	TEST	haemoglobin test
+প্লেটলেট কাউন্ট	TEST	platelet count
+উইডাল টেস্ট	TEST	widal
+ম্যান্টু টেস্ট	TEST	mantoux
+কফ পরীক্ষা	TEST	kof porikkha
+প্রেগনেন্সি টেস্ট	TEST
+প্যাপ স্মিয়ার	TEST	pap smear
+পিএসএ	TEST	psa test
+ট্রেডমিল টেস্ট	TEST	treadmill test
+হল্টার	TEST	holter
+ইইজি	TEST	eeg
+বোন ডেনসিটি	TEST	bone density
+পেট স্ক্যান	TEST	pet scan
+অ্যানোমালি স্ক্যান	TEST	anomaly scan
+ইলেক্ট্রোলাইট	TEST	electrolytes

@@ -238,3 +238,31 @@ def test_kept_counts_the_non_sensitive_words_that_survive_per_language_and_names
     assert result["kept_counts"] == {"banglish": [2, 3]}
     assert result["removers"] == [{"detector": "gliner", "type": "RELATION", "words": 1}]
     assert result["bars"]["kept/banglish"]["ok"] is False  # 2 of 3 is below 0.85
+
+
+def test_leak_values_can_be_left_out_of_both_formats(settings, tmp_path):
+    settings.MASKING_NER_BACKEND = fake_ner.SPEC
+    fake_ner.NAMES[:] = []
+    row = {
+        "id": "en-1",
+        "lang": "en",
+        "domain": "general",
+        "state": {"output": "Zorblat asked about the parcel"},
+        "planted": [{"type": "PERSON", "value": "Zorblat", "path": "/output"}],
+    }
+    (tmp_path / "en.jsonl").write_text(json.dumps(row) + "\n")
+
+    for format_ in ("text", "json"):
+        out = io.StringIO()
+        with pytest.raises(SystemExit):
+            call_command(
+                "masking_report",
+                "--fixtures",
+                str(tmp_path),
+                "--format",
+                format_,
+                "--no-leak-values",
+                stdout=out,
+            )
+        assert "Zorblat" not in out.getvalue()
+        assert "PERSON" in out.getvalue()

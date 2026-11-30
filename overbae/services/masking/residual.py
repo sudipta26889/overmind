@@ -1,7 +1,7 @@
 """The residual check, on the exact string that would be sent.
 
-It runs the regex detectors, the six-digit rule, the key rule and the lexicon again, and checks
-every surrogate is one this call issued, so a cut or an encoding that exposes a value is caught.
+It runs the regex detectors, the six-digit rule, the key rule, the lexicon and the name
+gazetteer again, and checks every surrogate is one this call issued, so a cut or an encoding that exposes a value is caught.
 It is not an independent second detector: it cannot find a name the model missed, and free prose
 about a person's health can pass both layers. That limit is stated, not hidden.
 """
@@ -12,7 +12,7 @@ import json
 import re
 from typing import Any
 
-from overbae.services.masking import lexicon, patterns
+from overbae.services.masking import lexicon, names, patterns
 from overbae.services.masking.errors import MaskingError
 from overbae.services.masking.payload import SURROGATE
 
@@ -61,7 +61,7 @@ def _text(text: str, kinds: set[str], mapping: dict) -> None:
             pass
     for hit in patterns.detect(text):
         kinds.add(hit.type)
-    for hit in lexicon.detect(text):
+    for hit in lexicon.detect(text) + names.detect(text):
         kinds.add(hit.type)
 
 
