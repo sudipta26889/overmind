@@ -11,6 +11,7 @@ from django.utils import timezone
 
 from overbae.innermind import generation, runs
 from overbae.models import EvalGenerationScheduler, EvalRun, EvalRunRow, Project
+from overbae.tasks import innermind as tasks
 
 pytestmark = [pytest.mark.django_db, pytest.mark.covers("capacity")]
 
@@ -284,12 +285,12 @@ def test_a_tick_that_finds_another_admitting_asks_it_to_run_again_so_a_finished_
 
     first.refresh_from_db()
     assert first.scoring_task_id == ""  # the admitting tick had not seen the last row finish
-    assert generation.redo_pending()  # so it is asked to run again once it has committed
+    assert generation.REDO.pending()  # so it is asked to run again once it has committed
 
     again = Published()
     assert again.tick()["scoring"] == 1
     assert [run_id for run_id, _ in again.scoring] == [str(first.pk)]
-    assert not generation.redo_pending()  # a tick that gets the lock clears the request
+    assert not generation.REDO.pending()  # a tick that gets the lock clears the request
 
 
 def test_a_tick_with_no_one_in_its_way_leaves_no_request_to_run_again(limits):
@@ -297,4 +298,41 @@ def test_a_tick_with_no_one_in_its_way_leaves_no_request_to_run_again(limits):
 
     Published().tick()
 
-    assert not generation.redo_pending()
+    assert not generation.REDO.pending()
+
+
+@pytest.mark.django_db(transaction=True)
+def test_a_busy_generation_tick_leaves_the_repeat_to_the_one_admitting(limits, monkeypatch):
+    """A busy tick sees the flag it has just set. Were it to wake the dispatcher for it, new
+    ticks would spin for as long as the lock is held."""
+    EvalGenerationScheduler.objects.get_or_create(pk=1)
+    make_run(count=1)
+    publishing, release = threading.Event(), threading.Event()
+    wakeups = []
+    monkeypatch.setattr(tasks.dispatch_generation, "delay", lambda: wakeups.append(1))
+
+    def publish(**_):
+        publishing.set()
+        assert release.wait(10)
+
+    monkeypatch.setattr(tasks.generate_row, "apply_async", publish)
+
+    def holder():
+        close_old_connections()
+        try:
+            return tasks.dispatch_generation()
+        finally:
+            close_old_connections()
+
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        admitting = executor.submit(holder)
+        try:
+            assert publishing.wait(10)
+            assert tasks.dispatch_generation()["busy"] is True
+            assert generation.REDO.pending()
+            assert not wakeups
+        finally:
+            release.set()
+        admitting.result(timeout=10)
+
+    assert wakeups == [1]  # sent by the holder, after its commit

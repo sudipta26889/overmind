@@ -10,6 +10,7 @@ from django.utils import timezone
 
 from overbae.innermind import judge_health
 from overbae.innermind.evals import MARKER, route_for
+from overbae.innermind.redo import Redo
 from overbae.models import LiveScoringProject, LiveScoringScheduler, LiveScoringWork, Span
 
 ACTIVE = ("queued", "running")
@@ -17,6 +18,7 @@ QUEUED_LEASE = timedelta(minutes=10)
 # Longer than ``execute_live_scoring``'s hard time limit, so a lease never expires under a task
 # that is still running.
 RUNNING_LEASE = timedelta(minutes=12)
+REDO = Redo("live-scoring:redo")
 
 
 def enqueue(project_id, kind: str, keys: list[str]) -> None:
@@ -65,12 +67,14 @@ def judge_ready(route, active: dict) -> bool:
 
 @transaction.atomic
 def dispatch(publish, publish_masked=None) -> dict:
+    REDO.ask()
     LiveScoringScheduler.objects.get_or_create(pk=1)
     scheduler = (
         LiveScoringScheduler.objects.select_for_update(skip_locked=True).filter(pk=1).first()
     )
     if scheduler is None:
         return {"admitted": 0, "expired": 0, "busy": True}
+    REDO.clear()
     now = timezone.now()
     scheduler.last_tick_at = now
     scheduler.save(update_fields=["last_tick_at"])

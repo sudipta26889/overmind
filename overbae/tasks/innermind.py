@@ -45,9 +45,14 @@ def dispatch_live_scoring() -> dict:
                 kwargs={"work_id": work_id}, task_id=token, connection=connection, retry=False
             )
 
-        return admission.dispatch(
+        outcome = admission.dispatch(
             publisher(execute_live_scoring), publisher(execute_masked_scoring)
         )
+    # A tick found this one admitting and left it work: run again now that this one has committed.
+    # A busy tick sees its own ask and must not wake: it would spin while the lock is held.
+    if not outcome.get("busy") and admission.REDO.pending():
+        wake_live_scoring()
+    return outcome
 
 
 @shared_task(
@@ -263,9 +268,10 @@ def dispatch_generation() -> dict:
             )
 
         outcome = generation.dispatch(publish, publish_scoring)
-    if generation.redo_pending():
-        # A tick found this one admitting and left it work: run again now that this one has
-        # committed, instead of leaving a finished run to the 30 s beat.
+    # A tick found this one admitting and left it work: run again now that this one has
+    # committed, instead of leaving a finished run to the 30 s beat. A busy tick sees its own
+    # ask and must not wake: it would spin while the lock is held.
+    if not outcome.get("busy") and generation.REDO.pending():
         wake_generation_dispatcher()
     return outcome
 
