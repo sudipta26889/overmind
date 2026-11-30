@@ -14,13 +14,14 @@ import re
 import time
 from collections import Counter
 from collections.abc import Callable, Mapping
+from dataclasses import replace
 from typing import Any
 
 from django.conf import settings
 
-from overbae.services.masking import lexicon, ner, patterns, residual, stoplist
+from overbae.services.masking import lexicon, names, ner, patterns, residual, stoplist
 from overbae.services.masking.errors import MaskingError
-from overbae.services.masking.patterns import Hit
+from overbae.services.masking.patterns import WORD, Hit
 from overbae.services.masking.payload import MaskedPayload, issue
 
 _TEXT_PARTS = {"text", "input_text", "output_text"}
@@ -121,6 +122,42 @@ def looks_like_attachment(text: str) -> bool:
     return False
 
 
+_WORDS = re.compile(f"{WORD}(?:.*{WORD})?", re.DOTALL)
+_HEALTH = ("CONDITION", "MEDICATION", "TEST")
+
+
+def _outranks(winner: Hit, loser: Hit) -> bool:
+    if winner.source == "names":
+        return loser.source == "gliner" and loser.type in ("ORG", "LOCATION", "ADDRESS")
+    if winner.source == "lexicon" and winner.type in _HEALTH:
+        return loser.source != "lexicon" and loser.type in ("ORG", "ADDRESS")
+    return False
+
+
+def outrank(hits: list[Hit], text: str) -> list[Hit]:
+    """A gazetteer name beats the context model's ORG or place, and a lexicon health term any
+    ORG or address. The loser is cut back, not dropped: what it covered beyond the winner stays
+    masked, unless only function words are left."""
+    out: list[Hit] = []
+    for hit in hits:
+        pieces = [(hit.start, hit.end)]
+        for winner in (w for w in hits if _outranks(w, hit)):
+            pieces = [
+                (a, b)
+                for start, end in pieces
+                for a, b in ((start, min(end, winner.start)), (max(start, winner.end), end))
+                if a < b
+            ]
+        if pieces == [(hit.start, hit.end)]:
+            out.append(hit)
+            continue
+        for start, end in pieces:
+            found = _WORDS.search(text, start, end)
+            if found and not stoplist.only_stop_words(found.group()):
+                out.append(replace(hit, start=found.start(), end=found.end()))
+    return out
+
+
 def resolve(hits: list[Hit]) -> list[Hit]:
     """Longest hit first, then by priority; a hit that overlaps one already kept is dropped."""
     kept: list[Hit] = []
@@ -165,7 +202,7 @@ class Masker:
         if self.ids_only:
             found = patterns.structured(patterns.neutral(text))
             return [hit for hit in found if hit.type in IDENTIFIER_TYPES]
-        hits = patterns.drop_weak(patterns.detect(text) + lexicon.detect(text))
+        hits = patterns.drop_weak(patterns.detect(text) + lexicon.detect(text) + names.detect(text))
         if ner.needs_ner(text):
             if self._ner is None:
                 self._ner = ner.backend()
@@ -177,7 +214,7 @@ class Masker:
                 raise
             except Exception as exc:
                 raise MaskingError("ner_error") from exc
-        return self._relation_first(hits)
+        return outrank(self._relation_first(hits), text)
 
     @staticmethod
     def _relation_first(hits: list[Hit]) -> list[Hit]:

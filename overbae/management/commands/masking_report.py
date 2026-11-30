@@ -34,13 +34,20 @@ class Command(BaseCommand):
             "the seen fixtures (the default); 0.75 is the gate for the unseen and holdout sets.",
         )
         parser.add_argument(
+            "--no-leak-values",
+            action="store_true",
+            help="List each leak by fixture, type and language, without the planted value.",
+        )
+        parser.add_argument(
             "--no-mask",
             action="store_true",
             help="Load no model and mask nothing: print kappa from --verdicts and the fixtures' "
             "domains only.",
         )
 
-    def handle(self, *args, fixtures, format, verdicts, no_mask, kept_bar, **options):
+    def handle(
+        self, *args, fixtures, format, verdicts, no_mask, kept_bar, no_leak_values, **options
+    ):
         directory = Path(fixtures)
         if not directory.is_dir():
             raise CommandError(f"{directory} is not a directory.")
@@ -65,6 +72,8 @@ class Command(BaseCommand):
             return
         result = report.evaluate(report.run(loaded), pairs, kept_bar=kept_bar)
         failed = report.failing(result)
+        if no_leak_values:
+            result = report.without_values(result)
         if format == "json":
             self.stdout.write(
                 json.dumps({**result, "failing": failed}, ensure_ascii=False, indent=1)

@@ -31,7 +31,7 @@
 एनीमिया	CONDITION
 थैलेसीमिया	CONDITION	thalassemia
 गठिया	CONDITION	gathiya
-जोड़ों का दर्द	CONDITION	jodon ka dard
+जोड़ों का दर्द	CONDITION	jodon ka dard|jodo ka dard
 माइग्रेन	CONDITION
 मिर्गी	CONDITION	mirgi
 लकवा	CONDITION	lakwa|laqwa
@@ -39,41 +39,41 @@
 दिल का दौरा	CONDITION	dil ka daura
 हृदय रोग	CONDITION	hriday rog
 दिल की बीमारी	CONDITION	dil ki bimari
-कोलेस्ट्रॉल	CONDITION	colestrol
-डेंगू	CONDITION	dengu
-मलेरिया	CONDITION
-टाइफाइड	CONDITION
-कोविड	CONDITION
+कोलेस्ट्रॉल	CONDITION	colestrol|cholesterol
+डेंगू	CONDITION	dengu|dengue
+मलेरिया	CONDITION	maleria
+टाइफाइड	CONDITION	typhoid
+कोविड	CONDITION	covid
 एचआईवी	CONDITION
 एड्स	CONDITION
 अवसाद	CONDITION	avsaad
 डिप्रेशन	CONDITION
 अनिद्रा	CONDITION	anidra|neend na aana
 मानसिक रोग	CONDITION	mansik rog
-एलर्जी	CONDITION
+एलर्जी	CONDITION	allergy
 खुजली	CONDITION	khujli
 एक्जिमा	CONDITION
-सोरायसिस	CONDITION
+सोरायसिस	CONDITION	psoriasis
 मोटापा	CONDITION	motapa
-अल्सर	CONDITION
-बवासीर	CONDITION	bawasir
-हर्निया	CONDITION
-साइनस	CONDITION
+अल्सर	CONDITION	ulcer
+बवासीर	CONDITION	bawasir|bawaseer|bavasir
+हर्निया	CONDITION	hernia
+साइनस	CONDITION	sinus
 बुखार	CONDITION	bukhar|bukhaar
 खांसी	CONDITION	khansi|khaansi
 उल्टी	CONDITION	ulti
 दस्त	CONDITION	dast
 सर्दी जुकाम	CONDITION	sardi jukam
-जुकाम	CONDITION	jukam
+जुकाम	CONDITION	jukam|zukaam
 मोतियाबिंद	CONDITION	motiyabind
 सिरदर्द	CONDITION	sirdard|sar dard
 पेट दर्द	CONDITION	pet dard
-सीने में दर्द	CONDITION	seene mein dard|chest pain
-मेटफॉर्मिन	MEDICATION
-इंसुलिन	MEDICATION
-पैरासिटामोल	MEDICATION
-क्रोसिन	MEDICATION
-डोलो	MEDICATION
+सीने में दर्द	CONDITION	seene mein dard|chest pain|seene me dard|chhati me dard
+मेटफॉर्मिन	MEDICATION	metformin
+इंसुलिन	MEDICATION	insulin
+पैरासिटामोल	MEDICATION	paracetamol
+क्रोसिन	MEDICATION	crocin
+डोलो	MEDICATION	dolo
 एस्पिरिन	MEDICATION
 अमोक्सिसिलिन	MEDICATION
 एज़िथ्रोमाइसिन	MEDICATION	azithral
@@ -86,10 +86,10 @@
 टेल्मिसर्टन	MEDICATION
 डिक्लोफेनाक	MEDICATION
 आइबुप्रोफेन	MEDICATION
-कॉम्बिफ्लेम	MEDICATION
-इकोस्प्रिन	MEDICATION
+कॉम्बिफ्लेम	MEDICATION	combiflam
+इकोस्प्रिन	MEDICATION	ecosprin
 शेल्कल	MEDICATION
-विटामिन डी	MEDICATION
+विटामिन डी	MEDICATION	vitamin d
 आयरन की गोली	MEDICATION	iron ki goli
 स्टेरॉइड	MEDICATION	steroid
 एंटीबायोटिक	MEDICATION	antibiotic
@@ -98,28 +98,28 @@
 ब्लड टेस्ट	TEST	blood test
 खून की जांच	TEST	khoon ki jaanch|khun ki janch
 शुगर टेस्ट	TEST	sugar test|shugar test
-एचबीए1सी	TEST
+एचबीए1सी	TEST	hba1c
 थायराइड टेस्ट	TEST	thyroid test
-लिपिड प्रोफाइल	TEST
-सीबीसी	TEST
+लिपिड प्रोफाइल	TEST	lipid profile
+सीबीसी	TEST	cbc
 ईसीजी	TEST
-इको	TEST	echo
+इको	TEST	echo|echocardiogram
 एमआरआई	TEST
-सीटी स्कैन	TEST
-एक्स-रे	TEST	x ray
-अल्ट्रासाउंड	TEST
+सीटी स्कैन	TEST	ct scan
+एक्स-रे	TEST	x ray|x-ray
+अल्ट्रासाउंड	TEST	ultrasound|ultrasonography
 सोनोग्राफी	TEST
-बायोप्सी	TEST
-एंडोस्कोपी	TEST
-कोलोनोस्कोपी	TEST
+बायोप्सी	TEST	biopsy
+एंडोस्कोपी	TEST	endoscopy
+कोलोनोस्कोपी	TEST	colonoscopy
 मैमोग्राफी	TEST
 यूरिन टेस्ट	TEST	urine test
 पेशाब की जांच	TEST	peshab ki jaanch
 एंजियोग्राफी	TEST
 आरटी-पीसीआर	TEST
 कोविड टेस्ट	TEST	covid test
-विटामिन बी12	TEST
-क्रिएटिनिन	TEST
+विटामिन बी12	TEST	vitamin b12
+क्रिएटिनिन	TEST	creatinine
 प्रेगनेंसी टेस्ट	TEST	pregnancy test
 एचडीएफसी बैंक	FINANCE_ORG	hdfc bank
 आईसीआईसीआई बैंक	FINANCE_ORG	icici bank
@@ -199,12 +199,12 @@
 बायोप्सी	TEST
 लिपिड प्रोफाइल	TEST
 थायराइड प्रोफाइल	TEST
-टीएसएच	TEST
+टीएसएच	TEST	tsh
 सीबीसी	TEST
 खून की जांच	TEST	khoon ki jaanch
 पेशाब की जांच	TEST
 क्रिएटिनिन	TEST
-यूरिक एसिड	TEST
+यूरिक एसिड	TEST	uric acid
 बिलीरुबिन	TEST
 हीमोग्लोबिन	TEST
 एचबीए1सी	TEST
@@ -213,10 +213,10 @@
 विटामिन बी12	TEST
 डेंगू टेस्ट	TEST
 आरटी-पीसीआर	TEST
-एलएफटी	TEST
-केएफटी	TEST
+एलएफटी	TEST	lft
+केएफटी	TEST	kft
 फाइब्रोमायल्जिया	CONDITION
-वर्टिगो	CONDITION	chakkar
+वर्टिगो	CONDITION	chakkar|vertigo
 चक्कर आना	CONDITION	chakkar aana
 गाउट	CONDITION
 साइटिका	CONDITION	sciatica
@@ -224,7 +224,7 @@
 ल्यूपस	CONDITION
 अम्लता	CONDITION
 एसिडिटी	CONDITION	acidity
-कब्ज	CONDITION	kabz
+कब्ज	CONDITION	kabz|kabj
 पित्त की पथरी	CONDITION
 पित्ताशय की पथरी	CONDITION
 प्रोस्टेट	CONDITION
@@ -246,15 +246,15 @@
 चिकनपॉक्स	CONDITION	chickenpox
 छोटी माता	CONDITION
 बड़ी माता	CONDITION
-खसरा	CONDITION
+खसरा	CONDITION	khasra
 कण्ठमाला	CONDITION
 हैजा	CONDITION
-चिकनगुनिया	CONDITION
+चिकनगुनिया	CONDITION	chikungunya
 स्वाइन फ्लू	CONDITION
 इन्फ्लुएंजा	CONDITION
-गले में खराश	CONDITION
-सफेद दाग	CONDITION
-दाद	CONDITION
+गले में खराश	CONDITION	gale me kharash
+सफेद दाग	CONDITION	safed daag
+दाद	CONDITION	daad
 खुजली की बीमारी	CONDITION
 पैनिक अटैक	CONDITION
 शराब की लत	CONDITION
@@ -282,14 +282,14 @@
 ओंडेनसेट्रॉन	MEDICATION
 सिप्रोफ्लॉक्सासिन	MEDICATION
 सेफिक्सिम	MEDICATION
-ऑगमेंटिन	MEDICATION
+ऑगमेंटिन	MEDICATION	augmentin
 मेट्रोनिडाजोल	MEDICATION
 फ्लुकोनाज़ोल	MEDICATION
 आइवरमेक्टिन	MEDICATION
 डाइक्लोफेनाक	MEDICATION
 आइबुप्रोफेन	MEDICATION
 कॉम्बिफ्लाम	MEDICATION
-मेफ्टाल	MEDICATION
+मेफ्टाल	MEDICATION	meftal
 ट्रामाडोल	MEDICATION
 गैबापेंटिन	MEDICATION
 प्रीगैबलिन	MEDICATION
@@ -302,13 +302,13 @@
 डेक्सामेथासोन	MEDICATION
 फोलिक एसिड	MEDICATION
 आयरन की गोली	MEDICATION
-कैल्शियम की गोली	MEDICATION
+कैल्शियम की गोली	MEDICATION	calcium ki goli
 मल्टीविटामिन	MEDICATION
 शेल्कल	MEDICATION
 जिंकोविट	MEDICATION
 न्यूरोबियोन	MEDICATION
 गेलुसिल	MEDICATION
-डाइजीन	MEDICATION
+डाइजीन	MEDICATION	digene
 सिनारेस्ट	MEDICATION
 बेनाड्रिल	MEDICATION
 मां	RELATION	maa|ma|maan
@@ -394,3 +394,259 @@
 सास ससुर	RELATION
 बहनोई	RELATION
 भाई साहब	RELATION
+# Everyday symptoms, Indian brands and lab tests.
+चक्कर	CONDITION	chakar
+सिर दर्द	CONDITION	sir dard
+जी मिचलाना	CONDITION	ji michlana|jee machalna
+पेट खराब	CONDITION	pet kharab
+गैस	CONDITION	gas
+खट्टी डकार	CONDITION	khatti dakar
+सीने में जलन	CONDITION	seene me jalan|seene mein jalan
+बदहजमी	CONDITION	badhazmi
+अपच	CONDITION	apach
+पेचिश	CONDITION	pechish
+शुगर	CONDITION	sugar
+प्रेशर	CONDITION	pressure
+सांस फूलना	CONDITION	saans phoolna|sans fulna
+सांस लेने में दिक्कत	CONDITION	saans lene me dikkat
+नज़ला	CONDITION	nazla
+सूखी खांसी	CONDITION	sukhi khansi
+गला खराब	CONDITION	gala kharab
+नाक बंद	CONDITION	naak band
+ठंड लगना	CONDITION	thand lagna
+कमजोरी	CONDITION	kamzori|kamjori
+थकान	CONDITION	thakan|thakaan
+नींद न आना	CONDITION
+घबराहट	CONDITION	ghabrahat
+तनाव	CONDITION	tanav|tanaav
+धड़कन तेज	CONDITION	dhadkan tez
+कमर दर्द	CONDITION	kamar dard
+पीठ दर्द	CONDITION	peeth dard
+घुटने में दर्द	CONDITION	ghutne me dard
+गर्दन में दर्द	CONDITION	gardan me dard
+दांत दर्द	CONDITION	daant dard
+कान दर्द	CONDITION	kaan dard
+आंख आना	CONDITION	aankh aana
+धुंधला दिखना	CONDITION	dhundhla dikhna
+चकत्ते	CONDITION	chakatte
+फोड़ा	CONDITION	phoda
+फुंसी	CONDITION	phunsi
+सूजन	CONDITION	sujan|soojan
+पैरों में सूजन	CONDITION	pairon me sujan
+झनझनाहट	CONDITION	jhanjhanahat
+सुन्नपन	CONDITION	sunnpan
+बेहोशी	CONDITION	behoshi
+दौरा	CONDITION	daura
+लिवर की बीमारी	CONDITION	liver ki bimari
+फैटी लिवर	CONDITION	fatty liver
+भगंदर	CONDITION	bhagandar
+अपेंडिक्स	CONDITION	appendix
+पेट के कीड़े	CONDITION	pet ke keede
+चेचक	CONDITION	chechak
+इन्फेक्शन	CONDITION	infection
+पेशाब में जलन	CONDITION	peshab me jalan
+बार बार पेशाब	CONDITION	baar baar peshab
+माहवारी का दर्द	CONDITION	mahavari ka dard
+अनियमित माहवारी	CONDITION	aniyamit mahavari
+सफेद पानी	CONDITION	safed pani
+वजन घटना	CONDITION	vajan ghatna|wazan ghatna
+भूख न लगना	CONDITION	bhookh na lagna
+मुंह के छाले	CONDITION	muh ke chhale
+नकसीर	CONDITION	nakseer
+खून बहना	CONDITION	khoon behna
+हड्डी टूटना	CONDITION	haddi tootna
+मोच	CONDITION	moch
+जलने का घाव	CONDITION	jalne ka ghav
+भूलने की बीमारी	CONDITION	bhulne ki bimari
+टॉन्सिल	CONDITION	tonsil
+स्पॉन्डिलोसिस	CONDITION	spondylosis
+कालपोल	MEDICATION	calpol
+पैन-डी	MEDICATION	pan-d|pan d
+टेल्मा	MEDICATION	telma
+ग्लाइकोमेट	MEDICATION	glycomet
+शेलकैल	MEDICATION	shelcal
+ज़िंकोविट	MEDICATION	zincovit
+बीकोस्यूल्स	MEDICATION	becosules
+रैनटैक	MEDICATION	rantac
+ओमेज़	MEDICATION	omez
+मोंटेयर	MEDICATION	montair
+एलेग्रा	MEDICATION	allegra
+एज़िथ्राल	MEDICATION
+वोलिनी	MEDICATION	volini
+जेल्यूसिल	MEDICATION	gelusil
+ईनो	MEDICATION	eno
+ओआरएस	MEDICATION	ors
+इनहेलर	MEDICATION	inhaler
+नेबुलाइज़र	MEDICATION	nebulizer
+एंटासिड	MEDICATION	antacid
+बीपी की दवा	MEDICATION	bp ki dawa
+शुगर की दवा	MEDICATION	sugar ki dawa
+खांसी की सिरप	MEDICATION	khansi ki syrup
+सलाइन	MEDICATION	saline
+इंजेक्शन	MEDICATION	injection
+विटामिन की गोली	MEDICATION	vitamin ki goli
+सिट्रिज़िन	MEDICATION	cetirizine
+शुगर फास्टिंग	TEST	sugar fasting
+शुगर पीपी	TEST	sugar pp
+ईएसआर	TEST	esr
+सीआरपी	TEST	crp
+यूएसजी	TEST	usg
+मल की जांच	TEST	mal ki jaanch|stool test
+एंजियोग्राम	TEST	angiogram
+मैमोग्राम	TEST	mammogram
+आंखों की जांच	TEST	aankhon ki jaanch
+हाई कोलेस्ट्रॉल	CONDITION	high cholestrol
+हाई शुगर	CONDITION	sugar badh gaya
+लो शुगर	CONDITION	sugar gir gaya
+मधुमेह रोगी	CONDITION	diabetic
+हाइपोथायराइड	CONDITION	hypothyroid
+घेंघा	CONDITION	ghengha
+कुपोषण	CONDITION	kuposhan
+पानी की कमी	CONDITION	pani ki kami
+लू लगना	CONDITION	loo lagna
+मुंह की बदबू	CONDITION	muh ki badbu
+मसूड़ों में सूजन	CONDITION	masudo me sujan
+दांत में कीड़ा	CONDITION	daant me keeda
+हिचकी	CONDITION	hichki
+डकार	CONDITION	dakar
+अरुचि	CONDITION	aruchi
+पेट में मरोड़	CONDITION	pet me marod
+खूनी पेचिश	CONDITION	khooni pechish
+मल में खून	CONDITION	mal me khoon
+पेशाब में खून	CONDITION	peshab me khoon
+पेशाब रुकना	CONDITION	peshab rukna
+बिस्तर गीला करना	CONDITION	bistar gila karna
+श्वेत प्रदर	CONDITION	shwet pradar
+ज्यादा ब्लीडिंग	CONDITION	jyada bleeding
+फाइब्रॉइड	CONDITION	fibroid
+सिस्ट	CONDITION	cyst
+एंडोमेट्रियोसिस	CONDITION	endometriosis
+मॉर्निंग सिकनेस	CONDITION	morning sickness
+सिजेरियन	CONDITION	cesarean
+प्रसव पीड़ा	CONDITION	prasav peeda
+स्तन में गांठ	CONDITION	stan me gaanth
+गांठ	CONDITION	gaanth
+मुंहासे	CONDITION	muhase
+रूसी	CONDITION	rusi
+बाल झड़ना	CONDITION	baal jhadna
+घमौरी	CONDITION	ghamori
+पित्ती	CONDITION	pitti
+खाज	CONDITION	khaaj
+कुष्ठ रोग	CONDITION	kushth rog
+फाइलेरिया	CONDITION	filaria
+रेबीज	CONDITION	rabies
+टिटनेस	CONDITION	tetanus
+काली खांसी	CONDITION	kali khansi
+ब्रोंकाइटिस	CONDITION	bronchitis
+फेफड़ों में पानी	CONDITION	fefdo me pani
+बलगम	CONDITION	balgam
+नाक बहना	CONDITION	naak behna
+छींक	CONDITION	chheenk
+कम सुनाई देना	CONDITION	kam sunai dena
+कान बहना	CONDITION	kaan behna
+आंख लाल	CONDITION	aankh laal
+आंखों से पानी	CONDITION	aankho se pani
+काला मोतिया	CONDITION	kala motiya
+चश्मे का नंबर	CONDITION	chashme ka number
+एंग्जायटी	CONDITION	anxiety
+सिज़ोफ्रेनिया	CONDITION	schizophrenia
+बाइपोलर	CONDITION	bipolar
+आत्महत्या के विचार	CONDITION	suicide ke khayal
+अल्जाइमर	CONDITION	alzheimer
+पार्किंसन	CONDITION	parkinson
+हाथ कांपना	CONDITION	haath kaanpna
+गर्दन में अकड़न	CONDITION	gardan me akdan
+पैर में ऐंठन	CONDITION	pair me ainthan
+एड़ी में दर्द	CONDITION	edi me dard
+कंधे में दर्द	CONDITION	kandhe me dard
+बदन दर्द	CONDITION	badan dard
+हड्डियों की कमजोरी	CONDITION	haddiyo ki kamzori
+ऑस्टियोपोरोसिस	CONDITION	osteoporosis
+स्लिप डिस्क	CONDITION	slip disc
+हार्ट फेलियर	CONDITION	heart failure
+सीने में भारीपन	CONDITION	seene me bharipan
+खून का थक्का	CONDITION	khoon ka thakka
+वैरिकोज वेन	CONDITION	varicose vein
+ब्रेन स्ट्रोक	CONDITION	brain stroke
+सिरोसिस	CONDITION	cirrhosis
+पैंक्रियाटाइटिस	CONDITION	pancreatitis
+कोलाइटिस	CONDITION	colitis
+गैस्ट्राइटिस	CONDITION	gastritis
+आईबीएस	CONDITION	ibs
+फूड पॉइजनिंग	CONDITION	food poisoning
+सेप्सिस	CONDITION	sepsis
+ऑपरेशन हुआ	CONDITION	operation hua
+आईसीयू	CONDITION	icu
+एसिलोक	MEDICATION	aciloc
+पैंटोसिड	MEDICATION	pantocid
+रेज़ो	MEDICATION	razo
+डोमस्टाल	MEDICATION	domstal
+एमसेट	MEDICATION	emeset
+नॉरफ्लोक्स	MEDICATION	norflox
+मेट्रोजिल	MEDICATION	metrogyl
+टैक्सिम	MEDICATION	taxim
+सिप्लोक्स	MEDICATION	ciplox
+मॉक्स	MEDICATION	novamox
+एस्कोरिल	MEDICATION	ascoril
+ग्रिलिंक्टस	MEDICATION	grilinctus
+चेस्टन कोल्ड	MEDICATION	cheston cold
+ओट्रिविन	MEDICATION	otrivin
+अस्थालिन	MEDICATION	asthalin
+फोराकोर्ट	MEDICATION	foracort
+डेरीफाइलिन	MEDICATION	deriphyllin
+ज़ीरोडोल	MEDICATION	zerodol
+फ्लेक्सोन	MEDICATION	flexon
+वोवेरान	MEDICATION	voveran
+डिस्प्रिन	MEDICATION	disprin
+सेरिडॉन	MEDICATION	saridon
+अल्ट्रासेट	MEDICATION	ultracet
+एमलोंग	MEDICATION	amlong
+स्टैमलो	MEDICATION	stamlo
+लोसार	MEDICATION	losar
+कॉनकॉर	MEDICATION	concor
+एटोरवा	MEDICATION	atorva
+रोज़ुवास	MEDICATION	rosuvas
+क्लोपिलेट	MEDICATION	clopilet
+सोर्बिट्रेट	MEDICATION	sorbitrate
+ग्लाइमस्टार	MEDICATION	glimestar
+जानुविया	MEDICATION	januvia
+गैल्वस	MEDICATION	galvus
+लैंटस	MEDICATION	lantus
+एल्ट्रॉक्सिन	MEDICATION
+लिम्सी	MEDICATION	limcee
+इवियॉन	MEDICATION	evion
+ऑट्रिन	MEDICATION	autrin
+डेक्सोरेंज	MEDICATION	dexorange
+लिव ५२	MEDICATION	liv52
+डुफालैक	MEDICATION	duphalac
+क्रेमाफिन	MEDICATION	cremaffin
+ईसबगोल	MEDICATION	isabgol
+एविल	MEDICATION	avil
+एटारैक्स	MEDICATION	atarax
+एल्प्रैक्स	MEDICATION	alprax
+रेस्टिल	MEDICATION	restyl
+नेक्सिटो	MEDICATION	nexito
+बेटनोवेट	MEDICATION	betnovate
+कैंडिड	MEDICATION	candid powder
+सोफ्रामाइसिन	MEDICATION	soframycin
+बोरोलीन	MEDICATION	boroline
+आई ड्रॉप	MEDICATION	eye drop
+गर्भनिरोधक गोली	MEDICATION	garbhnirodhak
+टीका लगवाया	MEDICATION	vaccine
+लिवर फंक्शन टेस्ट	TEST	liver test
+किडनी फंक्शन टेस्ट	TEST	kidney test
+हीमोग्लोबिन जांच	TEST	hb test
+प्लेटलेट काउंट	TEST	platelet count
+डेंगू की जांच	TEST	dengue test
+विडाल टेस्ट	TEST	widal test
+मंटू टेस्ट	TEST	mantoux test
+बलगम की जांच	TEST	balgam ki jaanch
+पैप स्मीयर	TEST	pap smear
+पीएसए	TEST	psa test
+टीएमटी	TEST	tmt test
+होल्टर	TEST	holter
+ईईजी	TEST	eeg
+बोन डेंसिटी	TEST	bone density
+पेट स्कैन	TEST	pet scan
+एनोमली स्कैन	TEST	anomaly scan
+इलेक्ट्रोलाइट	TEST	electrolytes

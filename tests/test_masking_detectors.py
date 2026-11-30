@@ -625,3 +625,104 @@ def test_the_relation_words_are_masked_in_latin_script(word):
 )
 def test_the_relation_words_are_masked_in_their_own_script(word):
     assert word not in masked(f"{word} কে বলুন")
+
+
+@pytest.mark.parametrize(
+    ("text", "name"),
+    [
+        # A surname takes the one or two names before it.
+        ("Yesterday Rina Chatterjee called", "Rina Chatterjee"),
+        ("rina chatterjee called", "rina chatterjee"),
+        ("R. K. Mukhopadhyay called", "R. K. Mukhopadhyay"),
+        ("কাল রিনা চ্যাটার্জি এসেছিল", "রিনা চ্যাটার্জি"),
+        ("कल अमित शर्मा आया था", "अमित शर्मा"),
+        ("Please ask Mr Sen today", "Sen"),
+        ("Mitali Das called", "Mitali Das"),
+        # A given name beside an honorific, a relation word or a vocative or possessive marker.
+        ("Dr. Tapas will see you", "Tapas"),
+        ("Tapas babu will come", "Tapas"),
+        ("ask Sumon-da today", "Sumon"),
+        ("Pinki ji will come", "Pinki"),
+        ("Rina er boi", "Rina"),
+        ("Bubai-ke bolo", "Bubai"),
+        ("Rahul ko batao", "Rahul"),
+        ("Priya ne kaha", "Priya"),
+        ("Tapasda will come", "Tapas"),
+        ("রিনার বই", "রিনা"),
+        ("তাপসদা আসবে", "তাপস"),
+        ("श्रीमती अंजलि आएंगी", "अंजलि"),
+        ("राहुल को बताओ", "राहुल"),
+        ("Joy ko batao", "Joy"),
+    ],
+)
+def test_the_name_gazetteer_masks_a_name_the_model_missed(text, name):
+    out = masked(text)
+    assert out == text.replace(name, "<PERSON_1>")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The children sang with joy all evening",
+        "Prices rose sharply this week",
+        "We watched Raja Hindustani last night",
+        "asha kori bhalo acho",
+        "kaam kar ke batana",
+        "Tapas will see you",
+        "amar ke bolo",
+    ],
+)
+def test_an_ordinary_word_or_a_name_without_context_is_left_alone(text):
+    assert masked(text) == text
+
+
+@pytest.mark.parametrize("kind", ["ORG", "ADDRESS"])
+def test_a_gazetteer_name_beats_the_context_models_org_or_address(kind):
+    from overbae.services.masking.masker import outrank
+    from overbae.services.masking.patterns import Hit
+
+    text = "Rina Chatterji Zorpur"
+    name = Hit(0, 14, "PERSON", source="names")
+    guess = Hit(0, 21, kind, source="gliner")
+
+    # The name wins its span; what the guess covered beyond it stays masked.
+    assert outrank([name, guess], text) == [name, Hit(15, 21, kind, source="gliner")]
+
+
+@pytest.mark.parametrize("source", ["gliner", "regex:address"])
+def test_a_lexicon_health_term_beats_an_org_or_address(source):
+    from overbae.services.masking.masker import outrank
+    from overbae.services.masking.patterns import Hit
+
+    text = "Ward jaundis"
+    term = Hit(5, 12, "CONDITION", source="lexicon")
+    guess = Hit(0, 12, "ADDRESS", source=source)
+
+    assert outrank([term, guess], text) == [term, Hit(0, 4, "ADDRESS", source=source)]
+
+
+@pytest.mark.parametrize(
+    "term",
+    [
+        "mathaa ghora",
+        "pet kharap",
+        "haanpani",
+        "jondish",
+        "Thyronorm",
+        "Combiflam",
+        "বমি বমি ভাব",
+        "सीने में जलन",
+    ],
+)
+def test_everyday_health_words_and_indian_brands_are_in_the_lexicon(term):
+    from overbae.services.masking import lexicon
+
+    assert term in [term[h.start : h.end] for h in lexicon.detect(term)]
+
+
+@pytest.mark.parametrize(("text", "term"), [("অম্বলের জন্য", "অম্বল"), ("শ্বাসকষ্টে ভুগছেন", "শ্বাসকষ্ট")])
+def test_a_bengali_case_ending_does_not_hide_a_health_term(text, term):
+    from overbae.services.masking import lexicon
+
+    flat, want = lexicon.normalise(text), lexicon.normalise(term)
+    assert [flat[h.start : h.end] for h in lexicon.detect(flat)] == [want]
