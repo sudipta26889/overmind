@@ -1,3 +1,4 @@
+import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
@@ -8,7 +9,8 @@ from django.utils import timezone
 
 from overbae.core.model_registry import ROLE_CHAINS, Role
 from overbae.innermind import admission
-from overbae.models import LiveScoringWork, Project
+from overbae.models import LiveScoringScheduler, LiveScoringWork, Project
+from overbae.tasks import innermind as tasks
 
 pytestmark = [pytest.mark.django_db(transaction=True), pytest.mark.covers("capacity")]
 
@@ -133,8 +135,6 @@ def test_slow_dispatch_does_not_occupy_other_control_threads():
     import threading
     import time
 
-    from overbae.models import LiveScoringScheduler
-
     tenant = project()
     admission.enqueue(tenant.pk, "span", ["one"])
     LiveScoringScheduler.objects.get_or_create(pk=1)
@@ -210,3 +210,61 @@ def test_selecting_next_kind_does_not_scan_the_project_backlog(settings):
                 node.get("Actual Rows", 0) + node.get("Rows Removed by Filter", 0) <= 1
                 for node in nodes(plan)
             )
+
+
+def test_a_tick_that_finds_another_admitting_asks_it_to_run_again_so_late_work_is_admitted(
+    monkeypatch, settings
+):
+    """Work commits just after the admitting tick has read its rows, and its own wakeup finds
+    that tick still holding the lock. Without a repeat it waits for the beat. Only the holder
+    wakes the repeat: a busy tick that woke one would spin for as long as the lock is held."""
+    # One admission per tick, so the holder cannot pick the late work up on its next turn.
+    settings.LIVE_SCORING_MAX_IN_FLIGHT = 1
+    LiveScoringScheduler.objects.get_or_create(pk=1)
+    early, late = project(), project()
+    admission.enqueue(early.pk, "span", ["early"])
+    publishing, release = threading.Event(), threading.Event()
+    wakeups = []
+    monkeypatch.setattr(tasks.dispatch_live_scoring, "delay", lambda: wakeups.append(1))
+
+    def publish(**_):
+        if not publishing.is_set():
+            publishing.set()
+            assert release.wait(10)
+
+    monkeypatch.setattr(tasks.execute_live_scoring, "apply_async", publish)
+
+    def holder():
+        close_old_connections()
+        try:
+            return tasks.dispatch_live_scoring()
+        finally:
+            close_old_connections()
+
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        admitting = executor.submit(holder)
+        try:
+            assert publishing.wait(10)  # the holder has already read what is waiting
+            admission.enqueue(late.pk, "span", ["late"])
+            assert tasks.dispatch_live_scoring()["busy"] is True
+            assert not wakeups
+        finally:
+            release.set()
+        assert admitting.result(timeout=10)["admitted"] == 1
+
+    assert wakeups == [1]  # sent by the holder, after its commit
+    assert admission.REDO.pending()
+    assert LiveScoringWork.objects.get(project=late).state == "waiting"
+
+    LiveScoringWork.objects.filter(project=early).update(state="done")
+    assert tasks.dispatch_live_scoring()["admitted"] == 1
+    assert LiveScoringWork.objects.get(project=late).state == "queued"
+    assert not admission.REDO.pending()  # a tick that gets the lock clears the request
+
+
+def test_a_tick_with_no_one_in_its_way_leaves_no_request_to_run_again():
+    admission.enqueue(project().pk, "span", ["one"])
+
+    admission.dispatch(lambda *_: None)
+
+    assert not admission.REDO.pending()
